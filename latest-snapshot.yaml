@@ -2,89 +2,72 @@ apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
   annotations:
-    build.appstudio.openshift.io/repo: https://github.com/stolostron/hypershift-addon-operator?rev=afcca657bcac102996cf4a680799e80e73958e0d
-    build.appstudio.redhat.com/commit_sha: afcca657bcac102996cf4a680799e80e73958e0d
+    build.appstudio.openshift.io/repo: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted?rev=18ecfccd0fe9f1dc998a259f648af25551da65d2
+    build.appstudio.redhat.com/commit_sha: 18ecfccd0fe9f1dc998a259f648af25551da65d2
     build.appstudio.redhat.com/target_branch: backplane-2.10
     pac.test.appstudio.openshift.io/branch: backplane-2.10
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "146809062580"
+    pac.test.appstudio.openshift.io/check-run-id: "147952371033"
     pac.test.appstudio.openshift.io/controller-info: '{"name":"default","configmap":"pipelines-as-code","secret":"pipelines-as-code-secret",
       "gRepo": "pipelines-as-code"}'
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-lbriln
+    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-itynsc
     pac.test.appstudio.openshift.io/git-provider: github
-    pac.test.appstudio.openshift.io/installation-id: "35324288"
-    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/hypershift-addon-operator-mce-210-on-push-wlxrg
+    pac.test.appstudio.openshift.io/installation-id: "37784342"
+    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/cluster-api-provider-openshift-assisted-bootstrap-mce-210-vr8vw
     pac.test.appstudio.openshift.io/max-keep-runs: "3"
     pac.test.appstudio.openshift.io/on-cel-expression: event == "push" && target_branch
       == "backplane-2.10"
-    pac.test.appstudio.openshift.io/original-prname: hypershift-addon-operator-mce-210-on-push
-    pac.test.appstudio.openshift.io/pull-request: "982"
-    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/hypershift-addon-operator
-    pac.test.appstudio.openshift.io/repository: hypershift-addon-operator-backplane-24
+    pac.test.appstudio.openshift.io/original-prname: cluster-api-provider-openshift-assisted-bootstrap-mce-210-on-push
+    pac.test.appstudio.openshift.io/pull-request: "1090"
+    pac.test.appstudio.openshift.io/repo-url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
+    pac.test.appstudio.openshift.io/repository: cluster-api-provider-openshift-assisted-bootstrap-mce-29
     pac.test.appstudio.openshift.io/scm-reporting-plr-started: "true"
     pac.test.appstudio.openshift.io/secret-created: "true"
     pac.test.appstudio.openshift.io/sender: openshift-merge-bot[bot]
-    pac.test.appstudio.openshift.io/sha: afcca657bcac102996cf4a680799e80e73958e0d
+    pac.test.appstudio.openshift.io/sha: 18ecfccd0fe9f1dc998a259f648af25551da65d2
     pac.test.appstudio.openshift.io/sha-title: |-
-      fix: disable WatchListClient on backplane-2.10 (ACM-36014) (#982)
+      Merge pull request #1090 from openshift-assisted/konflux/mintmaker/backplane-2.10-backplane-2.10/ubi-runtime-images
 
-      * fix: disable WatchListClient on backplane-2.10 (ACM-36014)
-
-      client-go v0.35+ defaults WatchListClient to true, so informers wait for a
-      k8s.io/initial-events-end BOOKMARK that never arrives for CRDs like
-      HostedCluster on some OCP/K8s versions. The addon agent then crash-loops with
-      discovery-agent cache sync timeouts. Disable the gate before managers start
-      (same fix as main #731) so reflectors fall back to List+Watch.
-
-      Co-authored-by: Cursor <cursoragent@cursor.com>
-
-      * test: cover WatchListClient disable helper for Sonar gate
-
-      Extract a testable disableWatchListClient helper and add unit tests so
-      new-code coverage clears the ≥70% Sonar Quality Gate on the backport.
-
-      ---------
-
-      Co-authored-by: Cursor <cursoragent@cursor.com>
-    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/hypershift-addon-operator/commit/afcca657bcac102996cf4a680799e80e73958e0d
+      NO-ISSUE: Update registry.access.redhat.com/ubi9/ubi-minimal:latest Docker digest to d529488 (backplane-2.10)
+    pac.test.appstudio.openshift.io/sha-url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted/commit/18ecfccd0fe9f1dc998a259f648af25551da65d2
     pac.test.appstudio.openshift.io/source-branch: refs/heads/backplane-2.10
-    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/hypershift-addon-operator
-    pac.test.appstudio.openshift.io/state: completed
-    pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: hypershift-addon-operator
-    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-d885d5691bf68d5c696d78ba137b0fee-1ab50422db239227-01"}'
-    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-07T17:00:04Z"}'
-    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-mce-210-release-mce-210-20261207-164706-000":{"lastUpdateTime":"2026-12-07T17:00:53.053885304Z"}}}'
+    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
+    pac.test.appstudio.openshift.io/state: queued
+    pac.test.appstudio.openshift.io/url-org: openshift-assisted
+    pac.test.appstudio.openshift.io/url-repository: cluster-api-provider-openshift-assisted
+    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-2b6a51712f18a4c5d9a69955495fdba8-9f609595659ccf01-01"}'
+    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-09T01:19:42Z"}'
+    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-mce-210-release-mce-210-20261209-005935-000":{"lastUpdateTime":"2026-12-09T01:24:28.996177527Z"}}}'
     test.appstudio.openshift.io/integration-workflow: push
-    test.appstudio.openshift.io/pipelinerunstarttime: "1796662026000"
+    test.appstudio.openshift.io/pipelinerunstarttime: "1796777975000"
     test.appstudio.openshift.io/pr-status: merged
-    test.appstudio.openshift.io/result-chains-git-commit: afcca657bcac102996cf4a680799e80e73958e0d
-    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/hypershift-addon-operator
-    test.appstudio.openshift.io/result-image-digest: sha256:7dd0a785923f8d50957924f452f52f38eebd3e68b8cb8dcefb34036f4c2323b9
-    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/hypershift-addon-operator-mce-210:afcca657bcac102996cf4a680799e80e73958e0d
-    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/hypershift-addon-operator
-    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-mce-210","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-07T17:00:53.053885304Z","details":"Integration
-      test passed with warnings","startTime":"2026-12-07T17:00:04.928740072Z","completionTime":"2026-12-07T17:00:53.053885304Z","testPipelineRunName":"enterprise-contract-mce-210-ssgr6"}]'
-  creationTimestamp: "2026-12-07T17:00:04Z"
+    test.appstudio.openshift.io/result-chains-git-commit: 18ecfccd0fe9f1dc998a259f648af25551da65d2
+    test.appstudio.openshift.io/result-chains-git-url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
+    test.appstudio.openshift.io/result-image-digest: sha256:9c95c9c679c3ca9e99fd423527687bb91e5e35984bf0d744733a682cfb046c1f
+    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-bootstrap-mce-210:18ecfccd0fe9f1dc998a259f648af25551da65d2
+    test.appstudio.openshift.io/source-repo-url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
+    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-mce-210","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-09T01:24:28.996177527Z","details":"Integration
+      test passed with warnings","startTime":"2026-12-09T01:19:42.615371938Z","completionTime":"2026-12-09T01:24:28.996177527Z","testPipelineRunName":"enterprise-contract-mce-210-vdqxn"}]'
+  creationTimestamp: "2026-12-09T01:19:42Z"
   generation: 1
   labels:
     appstudio.openshift.io/application: release-mce-210
-    appstudio.openshift.io/build-pipelinerun: hypershift-addon-operator-mce-210-on-push-wlxrg
-    appstudio.openshift.io/component: hypershift-addon-operator-mce-210
+    appstudio.openshift.io/build-pipelinerun: cluster-api-provider-openshift-assisted-bootstrap-mce-210-vr8vw
+    appstudio.openshift.io/component: cluster-api-provider-openshift-assisted-bootstrap-mce-210
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "146809062580"
+    pac.test.appstudio.openshift.io/check-run-id: "147952371033"
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/original-prname: hypershift-addon-operator-mce-210-on-push
-    pac.test.appstudio.openshift.io/pull-request: "982"
-    pac.test.appstudio.openshift.io/repository: hypershift-addon-operator-backplane-24
-    pac.test.appstudio.openshift.io/sha: afcca657bcac102996cf4a680799e80e73958e0d
-    pac.test.appstudio.openshift.io/state: completed
-    pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: hypershift-addon-operator
-    test.appstudio.openshift.io/pipelinerunfinishtime: "1796662796"
+    pac.test.appstudio.openshift.io/original-prname: uster-api-provider-openshift-assisted-bootstrap-mce-210-on-push
+    pac.test.appstudio.openshift.io/pull-request: "1090"
+    pac.test.appstudio.openshift.io/repository: cluster-api-provider-openshift-assisted-bootstrap-mce-29
+    pac.test.appstudio.openshift.io/sha: 18ecfccd0fe9f1dc998a259f648af25551da65d2
+    pac.test.appstudio.openshift.io/state: queued
+    pac.test.appstudio.openshift.io/url-org: openshift-assisted
+    pac.test.appstudio.openshift.io/url-repository: cluster-api-provider-openshift-assisted
+    test.appstudio.openshift.io/pipelinerunfinishtime: "1796779173"
     test.appstudio.openshift.io/type: component
-  name: release-mce-210-20261207-164706-000
+  name: release-mce-210-20261209-005935-000
   namespace: crt-redhat-acm-tenant
   ownerReferences:
   - apiVersion: appstudio.redhat.com/v1alpha1
@@ -93,8 +76,8 @@ metadata:
     kind: Application
     name: release-mce-210
     uid: 991ec411-638f-453f-837e-5b8d3562aa61
-  resourceVersion: "12676642153"
-  uid: 7891131f-1602-46dd-a3db-47851eea30f0
+  resourceVersion: "12706578832"
+  uid: 0c5c0ecd-51c2-4702-953f-03435feff321
 spec:
   application: release-mce-210
   artifacts: {}
@@ -139,13 +122,13 @@ spec:
         dockerfileUrl: build/Dockerfile.registration.rhtap
         revision: 0cb5f79333bae6718cd269ead02d8b05d2d32655
         url: https://github.com/stolostron/ocm
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/hive-mce-210@sha256:a3342575a460bea12498c6456fb0a185a0ee530bf57d721487e87335a480538b
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/hive-mce-210@sha256:469cf154eaae39179c75143d76b9ce6c0c7792b91269eaa6e24008a4e48a0bf7
     name: hive-mce-210
     source:
       git:
         context: ./
         dockerfileUrl: Dockerfile
-        revision: b8355d65d78b55834c6c2d958ddc59ee165a6dbe
+        revision: 6ad8a5131e7e519630aca0925c1ae6124e815978
         url: https://github.com/openshift/hive
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-kubevirt-mce-210@sha256:2b31ac1c17c48e885ad4f25d8110007704f8a137d13feaa349b56184a07addf8
     name: cluster-api-provider-kubevirt-mce-210
@@ -176,23 +159,23 @@ spec:
     source:
       git:
         context: ./
+        dockerfileUrl: Dockerfile.rhtap
         revision: afcca657bcac102996cf4a680799e80e73958e0d
         url: https://github.com/stolostron/hypershift-addon-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-bootstrap-mce-210@sha256:c3432fed32593c5f0b3db68c599d5047711c7402c3fb61b73b99ab85af7cd3fd
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-bootstrap-mce-210@sha256:9c95c9c679c3ca9e99fd423527687bb91e5e35984bf0d744733a682cfb046c1f
     name: cluster-api-provider-openshift-assisted-bootstrap-mce-210
     source:
       git:
         context: ./
-        dockerfileUrl: Dockerfile.bootstrap-provider
-        revision: 54a936211b7c16ab3241b82df5e61f237a7a8c5f
+        revision: 18ecfccd0fe9f1dc998a259f648af25551da65d2
         url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-proxy-mce-210@sha256:e01cab58cc9a18b442179f35ad900d5d94055efe2c8b7a7003cf39151814ec61
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-proxy-mce-210@sha256:e5259b556c678c9aad6af9a6759d477b0e11df765010067712167bc76e25a0d5
     name: cluster-proxy-mce-210
     source:
       git:
         context: ./
         dockerfileUrl: cmd/Dockerfile.rhtap
-        revision: ea391101d0b9564edc166292a564287f0332d1ca
+        revision: 4b0a162c21096a2dac201d75bac68b5bac2c0124
         url: https://github.com/stolostron/cluster-proxy
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/console-mce-mce-210@sha256:ce3b220f563a59a8e6f2072ee781f2af95ce98a6fcc9df1e190449916ba7179f
     name: console-mce-mce-210
@@ -202,15 +185,15 @@ spec:
         dockerfileUrl: Containerfile.mce.konflux
         revision: 06afadde1ec65c014f158822e9b217702590211e
         url: https://github.com/stolostron/console
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-control-plane-mce-210@sha256:0086e40f0a36c240323dc25d0ece1849d3a824127520548dd54b18aba7705d23
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-control-plane-mce-210@sha256:e92742da2c0c3b6f3071ef148b86fe7f9364ce7aa340763c3a27f0dfd1890bdd
     name: cluster-api-provider-openshift-assisted-control-plane-mce-210
     source:
       git:
         context: ./
         dockerfileUrl: Dockerfile.controlplane-provider
-        revision: 54a936211b7c16ab3241b82df5e61f237a7a8c5f
+        revision: 18ecfccd0fe9f1dc998a259f648af25551da65d2
         url: https://github.com/openshift-assisted/cluster-api-provider-openshift-assisted
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/image-based-install-operator-mce-210@sha256:f1871e032b1d7d66d3be9658b6a28d8025e61772511cde00299a12f3e954d1f8
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/image-based-install-operator-mce-210@sha256:3527356cae02c46d552f951e26d7904605d77efbb0fc0ceaecb953ebe5abdee2
     name: image-based-install-operator-mce-210
     source:
       git:
@@ -218,13 +201,13 @@ spec:
         dockerfileUrl: Dockerfile
         revision: 66d142532839b74d8815affc49395ad2ef365bd0
         url: https://github.com/openshift/image-based-install-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-webhook-config-mce-210@sha256:1874fdc36462aad141b2f087c094d0a9c43523ae2e42671fdb24dc412b08d243
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-webhook-config-mce-210@sha256:2b27ccb0dc86677d0a458c5e8aa9e1b9bd6029137c3f9c14a8c7fa7925ed5148
     name: cluster-api-webhook-config-mce-210
     source:
       git:
         context: ./
         dockerfileUrl: mce-capi-webhook-config/Dockerfile
-        revision: 651aaff2b4fad14a57d07ecdff169c732d04ecee
+        revision: c44a4f116c03d6d1285878a9f64062f56744d907
         url: https://github.com/stolostron/cluster-api-installer
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-curator-controller-mce-210@sha256:8c1a06828decaae8f249caefa56c9aa94e2b2e5165ed64bc5fd975f2ed47db15
     name: cluster-curator-controller-mce-210
@@ -274,7 +257,7 @@ spec:
         dockerfileUrl: build/Dockerfile.addon.rhtap
         revision: 0cb5f79333bae6718cd269ead02d8b05d2d32655
         url: https://github.com/stolostron/ocm
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/discovery-operator-mce-210@sha256:726f5ee5095e236f0e820fccd55b5d189b048fb6a37dceab55b119b003b73b0e
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/discovery-operator-mce-210@sha256:324cef9f98a86ae3563621a2bb09a7408522a4678f2236302e6ca3545be441f1
     name: discovery-operator-mce-210
     source:
       git:
@@ -348,18 +331,18 @@ spec:
         url: https://github.com/stolostron/kube-rbac-proxy
 status:
   conditions:
-  - lastTransitionTime: "2026-12-07T17:00:53Z"
+  - lastTransitionTime: "2026-12-09T01:24:29Z"
     message: Snapshot integration status condition is finished since all testing pipelines
       completed
     reason: Finished
     status: "True"
     type: AppStudioIntegrationStatus
-  - lastTransitionTime: "2026-12-07T17:00:53Z"
+  - lastTransitionTime: "2026-12-09T01:24:29Z"
     message: All Integration Pipeline tests passed
     reason: Passed
     status: "True"
     type: AppStudioTestSucceeded
-  - lastTransitionTime: "2026-12-07T17:00:53Z"
+  - lastTransitionTime: "2026-12-09T01:24:29Z"
     message: The Snapshot was auto-released
     reason: AutoReleased
     status: "True"
