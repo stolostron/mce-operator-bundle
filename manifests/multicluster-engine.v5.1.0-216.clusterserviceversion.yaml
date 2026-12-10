@@ -8,7 +8,7 @@ metadata:
     categories: Integration & Delivery
     certified: 'true'
     support: Red Hat
-    createdAt: '2026-12-10T16:14:20Z'
+    createdAt: '2026-12-10T23:11:39Z'
     description: Foundational components for central management of multiple OpenShift Container Platform
       and Kubernetes clusters
     operatorframework.io/suggested-namespace: multicluster-engine
@@ -29,9 +29,9 @@ metadata:
     features.operators.openshift.io/token-auth-azure: 'false'
     features.operators.openshift.io/token-auth-gcp: 'false'
     olm.properties: '[{"type": "olm.maxOpenShiftVersion", "value": "5.2"}]'
-    olm.skipRange: '>=5.0.0-0 <5.1.0-215'
+    olm.skipRange: '>=5.0.0-0 <5.1.0-216'
     operators.openshift.io/must-gather-image: registry.redhat.io/multicluster-engine/must-gather-rhel9@sha256:f67d7cd7949e5b0f6ee19f5e3699fac185fc0cc3467a6492ae9b2850928db2bb
-  name: multicluster-engine.v5.1.0-215
+  name: multicluster-engine.v5.1.0-216
   namespace: placeholder
   labels:
     operatorframework.io/arch.amd64: supported
@@ -41,7 +41,7 @@ metadata:
     operatorframework.io/os.linux: supported
 spec:
   displayName: multicluster engine for Kubernetes
-  version: 5.1.0-215
+  version: 5.1.0-216
   provider:
     name: Red Hat
   maintainers:
@@ -3585,9 +3585,9 @@ spec:
                 - name: OPERAND_IMAGE_CLUSTER_API_PROVIDER_KUBEVIRT
                   value: registry.redhat.io/multicluster-engine/cluster-api-provider-kubevirt-rhel9@sha256:3c77590fdfa0cf3a0ccbc728fec73053808bffafa0027426de313ec7619770d6
                 - name: OPERAND_IMAGE_CLUSTER_API_PROVIDER_OPENSHIFT_ASSISTED_BOOTSTRAP
-                  value: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:1724366f8d69bd435d2697a8830062e4f7f3ce9df7eda8c4caca6dddcc26cd7f
+                  value: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:f1f411d0edbd1fa4b6cee5edae44dd74d1a23282677d47ab3336fbf4e643e659
                 - name: OPERAND_IMAGE_CLUSTER_API_PROVIDER_OPENSHIFT_ASSISTED_CONTROL_PLANE
-                  value: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:cbd4690f35bb25467b3f5628a819a7c21c6f23f96b932bf03ec221a58cc39c51
+                  value: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:60a0e57cf3db378546e92cfcd09bf5245548badd0aac3e5c60044e3e99572e14
                 - name: OPERAND_IMAGE_MCE_CAPI_WEBHOOK_CONFIG_RHEL9
                   value: registry.redhat.io/multicluster-engine/mce-capi-webhook-config-rhel9@sha256:7b48f3bd7f88b12ce179aa21a8a0989ccb7f62933514fef13e68431b3c9ff362
                 - name: OPERAND_IMAGE_CLUSTERCLAIMS_CONTROLLER
@@ -3603,7 +3603,7 @@ spec:
                 - name: OPERAND_IMAGE_CLUSTER_PROXY
                   value: registry.redhat.io/multicluster-engine/cluster-proxy-rhel9@sha256:8661adc72676f3190053b0c98b1e752d80a39ec6d3b4b0e75276196ecb176147
                 - name: OPERAND_IMAGE_CONSOLE_MCE
-                  value: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:32f140a2cae60ac66fcfe8a1b20fc34c09c62b64f6b19b929df62daacc7b3d5a
+                  value: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:4189f2cf4bb78c79b193fed427fb792433d900a5f1341920d408333a61a54cba
                 - name: OPERAND_IMAGE_DISCOVERY_OPERATOR
                   value: registry.redhat.io/multicluster-engine/discovery-rhel9@sha256:2f873e09c56efaf1bc4a62ae957264ded8d827a1af39e0f21f77b4ed4d039b63
                 - name: OPERAND_IMAGE_OPENSHIFT_HIVE
@@ -3651,12 +3651,12 @@ spec:
                 - name: OPERAND_IMAGE_POSTGRESQL_16
                   value: registry.redhat.io/rhel9/postgresql-16@sha256:160578ef9e4c872f8f06d407aceb65c5d874049bb56a14b62a09b52ecc1ca0a0
                 - name: OPERATOR_VERSION
-                  value: 5.1.0-215
+                  value: 5.1.0-216
                 - name: OPERATOR_PACKAGE
                   value: multicluster-engine
                 - name: OPERAND_IMAGE_BACKPLANE_OPERATOR
-                  value: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:2014820f236398c93045ddc1f3296946dd298e3d91fbc8b25d43104382e80758
-                image: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:2014820f236398c93045ddc1f3296946dd298e3d91fbc8b25d43104382e80758
+                  value: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:fad348a73ff2ab23cd281865af42c390f4c2bd4c079b26a6d39c2d02ef2ccae1
+                image: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:fad348a73ff2ab23cd281865af42c390f4c2bd4c079b26a6d39c2d02ef2ccae1
                 livenessProbe:
                   httpGet:
                     path: /healthz
@@ -3715,9 +3715,9 @@ spec:
   - name: cluster_api_provider_kubevirt
     image: registry.redhat.io/multicluster-engine/cluster-api-provider-kubevirt-rhel9@sha256:3c77590fdfa0cf3a0ccbc728fec73053808bffafa0027426de313ec7619770d6
   - name: cluster_api_provider_openshift_assisted_bootstrap
-    image: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:1724366f8d69bd435d2697a8830062e4f7f3ce9df7eda8c4caca6dddcc26cd7f
+    image: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:f1f411d0edbd1fa4b6cee5edae44dd74d1a23282677d47ab3336fbf4e643e659
   - name: cluster_api_provider_openshift_assisted_control_plane
-    image: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:cbd4690f35bb25467b3f5628a819a7c21c6f23f96b932bf03ec221a58cc39c51
+    image: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:60a0e57cf3db378546e92cfcd09bf5245548badd0aac3e5c60044e3e99572e14
   - name: mce_capi_webhook_config_rhel9
     image: registry.redhat.io/multicluster-engine/mce-capi-webhook-config-rhel9@sha256:7b48f3bd7f88b12ce179aa21a8a0989ccb7f62933514fef13e68431b3c9ff362
   - name: clusterclaims_controller
@@ -3733,7 +3733,7 @@ spec:
   - name: cluster_proxy
     image: registry.redhat.io/multicluster-engine/cluster-proxy-rhel9@sha256:8661adc72676f3190053b0c98b1e752d80a39ec6d3b4b0e75276196ecb176147
   - name: console_mce
-    image: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:32f140a2cae60ac66fcfe8a1b20fc34c09c62b64f6b19b929df62daacc7b3d5a
+    image: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:4189f2cf4bb78c79b193fed427fb792433d900a5f1341920d408333a61a54cba
   - name: discovery_operator
     image: registry.redhat.io/multicluster-engine/discovery-rhel9@sha256:2f873e09c56efaf1bc4a62ae957264ded8d827a1af39e0f21f77b4ed4d039b63
   - name: openshift_hive
