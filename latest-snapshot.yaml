@@ -2,69 +2,79 @@ apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
   annotations:
-    build.appstudio.openshift.io/repo: https://github.com/stolostron/cluster-api-provider-aws?rev=c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
-    build.appstudio.redhat.com/commit_sha: c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
+    build.appstudio.openshift.io/repo: https://github.com/stolostron/multicloud-operators-foundation?rev=f71454d2ef3c5ce1dfc809ae914cfa038f37d681
+    build.appstudio.redhat.com/commit_sha: f71454d2ef3c5ce1dfc809ae914cfa038f37d681
     build.appstudio.redhat.com/target_branch: backplane-2.17
     pac.test.appstudio.openshift.io/branch: backplane-2.17
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "157706501252"
+    pac.test.appstudio.openshift.io/check-run-id: "157865215495"
     pac.test.appstudio.openshift.io/controller-info: '{"name":"default","configmap":"pipelines-as-code","secret":"pipelines-as-code-secret",
       "gRepo": "pipelines-as-code"}'
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-vfwqpl
+    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-djqybd
     pac.test.appstudio.openshift.io/git-provider: github
     pac.test.appstudio.openshift.io/installation-id: "35324288"
-    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/cluster-api-provider-aws-mce-217-on-push-ktxl8
+    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/multicloud-manager-mce-217-on-push-rpbjz
     pac.test.appstudio.openshift.io/max-keep-runs: "3"
     pac.test.appstudio.openshift.io/on-cel-expression: event == "push" && target_branch
       == "backplane-2.17"
-    pac.test.appstudio.openshift.io/original-prname: cluster-api-provider-aws-mce-217-on-push
-    pac.test.appstudio.openshift.io/pull-request: "195"
-    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/cluster-api-provider-aws
-    pac.test.appstudio.openshift.io/repository: cluster-api-provider-aws-mce-210
+    pac.test.appstudio.openshift.io/original-prname: multicloud-manager-mce-217-on-push
+    pac.test.appstudio.openshift.io/pull-request: "1516"
+    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/multicloud-operators-foundation
+    pac.test.appstudio.openshift.io/repository: multicloud-manager-mce-25
     pac.test.appstudio.openshift.io/scm-reporting-plr-started: "true"
-    pac.test.appstudio.openshift.io/sender: serngawy
-    pac.test.appstudio.openshift.io/sha: c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
-    pac.test.appstudio.openshift.io/sha-title: "Merge pull request #195 from openshift-cherrypick-robot/cherry-pick-177-to-backplane-2.17\n\n[backplane-2.17]
-      \U0001F331 Update the github action with auth file"
-    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/cluster-api-provider-aws/commit/c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
+    pac.test.appstudio.openshift.io/sender: openshift-merge-bot[bot]
+    pac.test.appstudio.openshift.io/sha: f71454d2ef3c5ce1dfc809ae914cfa038f37d681
+    pac.test.appstudio.openshift.io/sha-title: |-
+      ACM-42809: fix: ignore node updates that do not affect cluster claims (#1516)
+
+      Every Node update, mostly kubelet status writes, triggered a full
+      ClusterClaim reconcile and a ManagedClusterInfo reconcile. Only enqueue
+      when a field the claims depend on changes: labels, unschedulable,
+      taints, Ready/NetworkUnavailable status, providerID or architecture.
+      Informer resyncs are still passed through so claims that do not depend
+      on nodes keep refreshing.
+
+      Signed-off-by: Payal Jain <payal.36garh@gmail.com>
+      Co-authored-by: Payal Jain <payal.36garh@gmail.com>
+    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/multicloud-operators-foundation/commit/f71454d2ef3c5ce1dfc809ae914cfa038f37d681
     pac.test.appstudio.openshift.io/source-branch: refs/heads/backplane-2.17
-    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/cluster-api-provider-aws
+    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/multicloud-operators-foundation
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: cluster-api-provider-aws
-    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-9643a6598fd03169dc14a290245ba538-a816336059e21d2a-01"}'
-    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-22T14:12:22Z"}'
-    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-mce-217-release-mce-217-20261222-135630-000":{"lastUpdateTime":"2026-12-22T14:13:02.804558231Z"}}}'
+    pac.test.appstudio.openshift.io/url-repository: multicloud-operators-foundation
+    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-cb549ebf8bc114dae936235cb2e6b080-62c43349a14e3daf-01"}'
+    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-22T17:30:35Z"}'
+    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-mce-217-release-mce-217-20261222-171701-000":{"lastUpdateTime":"2026-12-22T17:31:16.801525523Z"}}}'
     test.appstudio.openshift.io/integration-workflow: push
-    test.appstudio.openshift.io/pipelinerunstarttime: "1797947790000"
+    test.appstudio.openshift.io/pipelinerunstarttime: "1797959821000"
     test.appstudio.openshift.io/pr-status: merged
-    test.appstudio.openshift.io/result-chains-git-commit: c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
-    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/cluster-api-provider-aws
-    test.appstudio.openshift.io/result-image-digest: sha256:d8231ac1b73f9d3b53f50d2869b76dc221fa54d571ce4e12ee9f008046ac4dca
-    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-aws-mce-217:c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
-    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/cluster-api-provider-aws
-    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-mce-217","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-22T14:13:02.804558231Z","details":"Integration
-      test passed with warnings","startTime":"2026-12-22T14:12:22.810086556Z","completionTime":"2026-12-22T14:13:02.804558231Z","testPipelineRunName":"enterprise-contract-mce-217-72blx"}]'
-  creationTimestamp: "2026-12-22T14:12:22Z"
+    test.appstudio.openshift.io/result-chains-git-commit: f71454d2ef3c5ce1dfc809ae914cfa038f37d681
+    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/multicloud-operators-foundation
+    test.appstudio.openshift.io/result-image-digest: sha256:606032b5882116b0ff77b865312a6f27410d13f97b61fc9ea562aae3e539f32a
+    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-manager-mce-217:f71454d2ef3c5ce1dfc809ae914cfa038f37d681
+    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/multicloud-operators-foundation
+    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-mce-217","status":"TestPassed","lastUpdateTime":"2026-12-22T17:31:16.801525523Z","details":"Integration
+      test passed","startTime":"2026-12-22T17:30:35.864186315Z","completionTime":"2026-12-22T17:31:16.801525523Z","testPipelineRunName":"enterprise-contract-mce-217-phk6v"}]'
+  creationTimestamp: "2026-12-22T17:30:35Z"
   generation: 1
   labels:
     appstudio.openshift.io/application: release-mce-217
-    appstudio.openshift.io/build-pipelinerun: cluster-api-provider-aws-mce-217-on-push-ktxl8
-    appstudio.openshift.io/component: cluster-api-provider-aws-mce-217
+    appstudio.openshift.io/build-pipelinerun: multicloud-manager-mce-217-on-push-rpbjz
+    appstudio.openshift.io/component: multicloud-manager-mce-217
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "157706501252"
+    pac.test.appstudio.openshift.io/check-run-id: "157865215495"
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/original-prname: cluster-api-provider-aws-mce-217-on-push
-    pac.test.appstudio.openshift.io/pull-request: "195"
-    pac.test.appstudio.openshift.io/repository: cluster-api-provider-aws-mce-210
-    pac.test.appstudio.openshift.io/sha: c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
+    pac.test.appstudio.openshift.io/original-prname: multicloud-manager-mce-217-on-push
+    pac.test.appstudio.openshift.io/pull-request: "1516"
+    pac.test.appstudio.openshift.io/repository: multicloud-manager-mce-25
+    pac.test.appstudio.openshift.io/sha: f71454d2ef3c5ce1dfc809ae914cfa038f37d681
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: cluster-api-provider-aws
-    test.appstudio.openshift.io/pipelinerunfinishtime: "1797948734"
+    pac.test.appstudio.openshift.io/url-repository: multicloud-operators-foundation
+    test.appstudio.openshift.io/pipelinerunfinishtime: "1797960628"
     test.appstudio.openshift.io/type: component
-  name: release-mce-217-20261222-135630-000
+  name: release-mce-217-20261222-171701-000
   namespace: crt-redhat-acm-tenant
   ownerReferences:
   - apiVersion: appstudio.redhat.com/v1alpha1
@@ -73,12 +83,20 @@ metadata:
     kind: Application
     name: release-mce-217
     uid: eb1bca8e-186b-497c-b89a-82d12cc150e3
-  resourceVersion: "12981570655"
-  uid: ab7ca475-47bb-4671-a07a-b0187131f69f
+  resourceVersion: "12983956046"
+  uid: 61d18328-e9ef-45e8-8f1b-f9de7a58d63b
 spec:
   application: release-mce-217
   artifacts: {}
   components:
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/work-mce-217@sha256:db720dc5abc4a2ae6bb0b8dc42f6c2f9a80143c9d1403f6a29b4374735184879
+    name: work-mce-217
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.work.rhtap
+        revision: 12731df00549b187b480e745254f0a4581155779
+        url: https://github.com/stolostron/ocm
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/hypershift-release-mce-217@sha256:693084014520c56bee4fc3fbb620978c2723eee6888cbb154a0030882104793a
     name: hypershift-release-mce-217
     source:
@@ -151,12 +169,13 @@ spec:
         dockerfileUrl: build/Dockerfile.addon.rhtap
         revision: 12731df00549b187b480e745254f0a4581155779
         url: https://github.com/stolostron/ocm
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-aws-mce-217@sha256:d8231ac1b73f9d3b53f50d2869b76dc221fa54d571ce4e12ee9f008046ac4dca
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-aws-mce-217@sha256:0c689f0240e757ad5e1d4d46bc231f0a60bbc84f5d1e479f2d1d316244c24f6a
     name: cluster-api-provider-aws-mce-217
     source:
       git:
         context: ./
-        revision: c7c4eb25616fbe9b9824c19abfd9362e12ae9f5c
+        dockerfileUrl: stolostron/Dockerfile.stolostron
+        revision: 787f2b7da16e6f67e74d66e6243413db0a424311
         url: https://github.com/stolostron/cluster-api-provider-aws
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-api-provider-openshift-assisted-control-plane-mce-217@sha256:df243faa498adc61c03d4384badcb1175010d186d130e8e6539bf9ab40382e81
     name: cluster-api-provider-openshift-assisted-control-plane-mce-217
@@ -206,21 +225,21 @@ spec:
         dockerfileUrl: stolostron/Dockerfile.stolostron
         revision: 6d3f15a84c83688d586d87b955c496207aeb960a
         url: https://github.com/stolostron/azure-service-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-permission-mce-217@sha256:d3e2d2930683f4367b52b9afd19c7771c4279efb0bb08cc8676a7cec49ba396d
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-permission-mce-217@sha256:d3f353ab9c57766d87be1a5055037dbe90fd2a8f41bcf7710d3012d6452e56af
     name: cluster-permission-mce-217
     source:
       git:
         context: ./
         dockerfileUrl: Dockerfile.rhtap
-        revision: 10c790d52ba53dff05a2be082bcc8aea14a3c876
+        revision: 39fad0e4247e95ed6e7bb726bb42e8fa0da310dd
         url: https://github.com/stolostron/cluster-permission
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-proxy-mce-217@sha256:cd12214563cb63dfb1c0c38a88bf3ef551d5b8db9ab2d5214975fab8c6a5a203
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-proxy-mce-217@sha256:c17ca36bb2cf9574356413e8b4ceb9032757fe983f3261b5d6e66847b7382377
     name: cluster-proxy-mce-217
     source:
       git:
         context: ./
         dockerfileUrl: cmd/Dockerfile.rhtap
-        revision: 7c8851f932f85babf4ddfcc7684d02715f1d733b
+        revision: 19fde889a11f7a4905d7d963f2cc52a999f34cb6
         url: https://github.com/stolostron/cluster-proxy
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/discovery-operator-mce-217@sha256:7adb0e15529090e75894ce3d3e6e00944bf0299da9cde94cf84af576e54f524a
     name: discovery-operator-mce-217
@@ -230,13 +249,12 @@ spec:
         dockerfileUrl: Dockerfile.rhtap
         revision: 4cc57753c39ecfe5a06c623e032857d12ad1b0fa
         url: https://github.com/stolostron/discovery
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-manager-mce-217@sha256:a0de1d0850e281396e2607cd6f6d9c183e53f139cc9805de96b502f404f6fe46
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-manager-mce-217@sha256:606032b5882116b0ff77b865312a6f27410d13f97b61fc9ea562aae3e539f32a
     name: multicloud-manager-mce-217
     source:
       git:
         context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 715c546368e5558842863d4fd71452809f9c66c1
+        revision: f71454d2ef3c5ce1dfc809ae914cfa038f37d681
         url: https://github.com/stolostron/multicloud-operators-foundation
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/image-based-install-operator-mce-217@sha256:988a901fbf920558afd5354fe49e6983214f4576204cd3e84f6229e320083f3f
     name: image-based-install-operator-mce-217
@@ -310,13 +328,13 @@ spec:
         dockerfileUrl: Dockerfile.rhtap
         revision: 42fd14b72387bc19e6d3b4f41cb62821c0f2f5d1
         url: https://github.com/stolostron/cloudevents-conductor
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-rbac-proxy-mce-217@sha256:c8cdeb214cd5cc62f1cfd38337ff76f6105548b95402179bef8455df4887d92d
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-rbac-proxy-mce-217@sha256:099b5096e5761d890c06b58ac715f24060656aa00dd54d01b8e4d54bce33fdaf
     name: kube-rbac-proxy-mce-217
     source:
       git:
         context: ./
         dockerfileUrl: Containerfile.operator
-        revision: f657827a75743b53e59ba1b42be856189e96d19f
+        revision: 6c4359ac46b9d5b6489fb35a4761929c74c7bf93
         url: https://github.com/stolostron/kube-rbac-proxy
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/registration-operator-mce-217@sha256:1eb986075af54d22055c0fe924ddb73f85674349f9a4c119a5fbd8b94a4e3a06
     name: registration-operator-mce-217
@@ -350,28 +368,20 @@ spec:
         dockerfileUrl: build/Dockerfile.rhtap
         revision: f9d756a3e560ed4491461b16f655fa6b0f8028f3
         url: https://github.com/stolostron/managedcluster-import-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/work-mce-217@sha256:db720dc5abc4a2ae6bb0b8dc42f6c2f9a80143c9d1403f6a29b4374735184879
-    name: work-mce-217
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.work.rhtap
-        revision: 12731df00549b187b480e745254f0a4581155779
-        url: https://github.com/stolostron/ocm
 status:
   conditions:
-  - lastTransitionTime: "2026-12-22T14:13:02Z"
+  - lastTransitionTime: "2026-12-22T17:31:16Z"
     message: Snapshot integration status condition is finished since all testing pipelines
       completed
     reason: Finished
     status: "True"
     type: AppStudioIntegrationStatus
-  - lastTransitionTime: "2026-12-22T14:13:02Z"
+  - lastTransitionTime: "2026-12-22T17:31:16Z"
     message: All Integration Pipeline tests passed
     reason: Passed
     status: "True"
     type: AppStudioTestSucceeded
-  - lastTransitionTime: "2026-12-22T14:13:03Z"
+  - lastTransitionTime: "2026-12-22T17:31:16Z"
     message: The Snapshot was auto-released
     reason: AutoReleased
     status: "True"
